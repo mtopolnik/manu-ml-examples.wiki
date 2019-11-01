@@ -7,8 +7,8 @@ Assumptions
 
 Training:
 
-dataset_A -> T1 -> dataset_B -> T2 -> dataset_D -> T3 -> dataset_F -> ... -> ML -> Model
-                   dataset_C                                                       Predictions
+dataset_A -> T1 -> dataset_B + dataset_C -> T2 -> dataset_D -> T3 -> dataset_F -> ... -> ML -> Model & Predictions
+                                                                         
 
 For example, I started wit dataset A, did something to it (e.g.: added a new column which was the sum 
 of 2 columns), got dataset_B, which I then joined with dataset_X to get D which I joined with E to get
@@ -36,10 +36,8 @@ and there needs to be some way to import the learned parameters into the inferen
 
 Here is what the testing pipeline would look like for batch:
 
-dataset_A -> T1 -> dataset_B -> T2 -> dataset_D -> T3 -> dataset_F -> ... -> Model (Inference) -> Predictions.
-                   dataset_C                                 
-
-
+dataset_A -> T1 -> dataset_B + dataset_C -> T2 -> dataset_D -> T3 -> dataset_F -> ... -> Model (Inference) -> Predictions.
+                                                   
 Yes, it's exactly the same. The difference is that each of the T's "should" be handled
 in the "apply" way and not the 'learn' way. In fact in principle a model is also a transform (T)
 that takes input data and outputs predictions which is also a dataset. Spark see's it that way for example
@@ -47,8 +45,8 @@ but the API for sklearn for example does not fully support this abstraction.
 
 Here is what the testing pipeline would look like for streaming (1 row at a time):
 
-row_A -> T1 -> row_B -> T2 -> row_D -> T3 -> row_F -> ... -> Model (Inference) -> Prediction.
-               dataset_C                            
+row_A -> T1 -> row_B + dataset_C -> T2 -> row_D -> T3 -> row_F -> ... -> Model (Inference) -> Prediction.
+                                          
 
 
 
