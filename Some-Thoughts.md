@@ -93,3 +93,5 @@ Notes:
 be post processing but the same discussion is applicable without modification.
 
 2. A Pipeline is a sequence of transforms. A pipeline itself is also a transform and it is recursive.
+
+3. Need to provide ability to create python environment or atleast allow pip installation... ideally a bash script can be run or in the minimum a requirements.txt passed in. For example DS's may want to install libraries like shapley or others.
