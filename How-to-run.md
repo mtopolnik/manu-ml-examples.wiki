@@ -17,7 +17,6 @@ pip install -r requirements.txt
 
 ```
 cd examples/sklearn
-python example_1_training.py
 python example_1_training.py ../../datasets/income.data.txt ai_inputs outputs1
 ls outputs1 # the outputs are in here.
 ```
