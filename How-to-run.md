@@ -23,7 +23,6 @@ ls outputs1 # the outputs are in here.
 
 ### Using the model to make predictions in batch
 ```
-python example_1_inference_batch.py
 python example_1_inference_batch.py ../../datasets/income.data.txt ai_inputs outputs1
 ```
 
