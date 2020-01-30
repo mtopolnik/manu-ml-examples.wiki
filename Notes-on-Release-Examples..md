@@ -50,5 +50,7 @@ the expected behavior is that you can see some output in the Jet server log
 
 Would be nice to have an example, though I'd imagine people familiar with jet would know already.
 
+- If the above is true, i.e. you can add stages to the pipeline, and submit as a JetJob. Then does the server take care of resource management i.e. scheduling different stages on different nodes. I'd imagine that people familiar with Jet will know this.
+
 
 
