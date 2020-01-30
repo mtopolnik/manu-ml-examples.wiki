@@ -1,5 +1,6 @@
-there are three directories: hazelcast-jet, jet-job and python
+# From Marko
 
+there are three directories: hazelcast-jet, jet-job and python
 python contains your work, sklearn
 also a function I added to integrate with jet, example_1_inference_jet.py
 this is something to review, how this intergation is supposed to work
