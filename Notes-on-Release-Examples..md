@@ -27,7 +27,9 @@ the expected behavior is that you can see some output in the Jet server log
 ## Thoughts / Notes
 
 - Looks like it is installing requirements.txt if it finds it in the directory with the python handler. Correct?
-- I didn't see it setting up a virtual env (am I missing something?). It may be advisable to do so.
+- I didn't see it setting up a virtual env but when I re-run without requirements.txt it fails so my guess is that it is setting up a new env.
+- Tested, removing the requriements.txt file is fine.
+- Looks like there is a init.sh that currently doesn't do anything. Similarly there is a cleanup.sh.
 
 
 
