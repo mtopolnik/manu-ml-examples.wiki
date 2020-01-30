@@ -30,6 +30,26 @@ the expected behavior is that you can see some output in the Jet server log
 - I didn't see it setting up a virtual env but when I re-run without requirements.txt it fails so my guess is that it is setting up a new env.
 - Tested, removing the requriements.txt file is fine.
 - Looks like there is a init.sh that currently doesn't do anything. Similarly there is a cleanup.sh.
+- Ok, I see the VIRTUAL_ENV
+- So if we were to have multiple stages in the pipeline, we would just have the 1 JetJob and the do something like multiple apply statements here:
+
+` p.readFrom(source)
+         .withoutTimestamps()
+         .apply(mapUsingPython(new PythonServiceConfig()
+                 .setBaseDir(skLearn)
+                 .setHandlerModule("example_1_inference_jet")
+                 .setHandlerFunction("handle")))
+                 .setLocalParallelism(1)
+                 .addTimestamps(x -> NANOSECONDS.toMillis(System.nanoTime()), 0)
+         .window(sliding(SECONDS.toMillis(WIN_SIZE), SECONDS.toMillis(SLIDE_BY)))
+         .aggregate(counting())
+         .writeTo(Sinks.logger(wr -> String.format("%,d: %,.1f req/s",
+                 MILLISECONDS.toSeconds(wr.end()),
+                 (double) wr.result() / WIN_SIZE)
+         
+        `
+
+Would be nice to have an example, though I'd imagine people familiar with jet would know already.
 
 
 
