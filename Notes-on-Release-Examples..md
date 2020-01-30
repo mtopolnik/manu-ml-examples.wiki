@@ -1,4 +1,4 @@
-# From Marko
+## From Marko
 
 there are three directories: hazelcast-jet, jet-job and python
 
@@ -24,6 +24,10 @@ the expected behavior is that you can see some output in the Jet server log
 
 `2020-01-28 10:10:01,195  INFO [loggerSink#0] [hz.elastic_burnell.jet.blocking.thread-1] - [192.168.1.4]:5701 [jet] [4.0-SNAPSHOT] 343,544: 415.7 req/s`
 
+## Thoughts / Notes
+
+- Looks like it is installing requirements.txt if it finds it in the directory with the python handler. Correct?
+- I didn't see it setting up a virtual env (am I missing something?). It may be advisable to do so.
 
 
 
