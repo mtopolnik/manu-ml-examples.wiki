@@ -33,21 +33,20 @@ the expected behavior is that you can see some output in the Jet server log
 - Ok, I see the VIRTUAL_ENV
 - So if we were to have multiple stages in the pipeline, we would just have the 1 JetJob and the do something like multiple apply statements here:
 
-` p.readFrom(source)
-         .withoutTimestamps()
-         .apply(mapUsingPython(new PythonServiceConfig()
-                 .setBaseDir(skLearn)
-                 .setHandlerModule("example_1_inference_jet")
-                 .setHandlerFunction("handle")))
-                 .setLocalParallelism(1)
-                 .addTimestamps(x -> NANOSECONDS.toMillis(System.nanoTime()), 0)
-         .window(sliding(SECONDS.toMillis(WIN_SIZE), SECONDS.toMillis(SLIDE_BY)))
-         .aggregate(counting())
-         .writeTo(Sinks.logger(wr -> String.format("%,d: %,.1f req/s",
-                 MILLISECONDS.toSeconds(wr.end()),
-                 (double) wr.result() / WIN_SIZE)
-         
-        `
+`p.readFrom(source)`
+         `.withoutTimestamps()`
+         `.apply(mapUsingPython(new PythonServiceConfig()`
+                 `.setBaseDir(skLearn)`
+                 `.setHandlerModule("example_1_inference_jet")`
+                 `.setHandlerFunction("handle")))`
+                 `.setLocalParallelism(1)`
+                 `.addTimestamps(x -> NANOSECONDS.toMillis(System.nanoTime()), 0)`
+         `.window(sliding(SECONDS.toMillis(WIN_SIZE), SECONDS.toMillis(SLIDE_BY)))`
+         `.aggregate(counting())`
+         `.writeTo(Sinks.logger(wr -> String.format("%,d: %,.1f req/s",`
+                 `MILLISECONDS.toSeconds(wr.end()),`
+                 `(double) wr.result() / WIN_SIZE)`
+       
 
 Would be nice to have an example, though I'd imagine people familiar with jet would know already.
 
