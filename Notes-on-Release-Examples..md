@@ -52,5 +52,11 @@ Would be nice to have an example, though I'd imagine people familiar with jet wo
 
 - If the above is true, i.e. you can add stages to the pipeline, and submit as a JetJob. Then does the server take care of resource management i.e. scheduling different stages on different nodes. I'd imagine that people familiar with Jet will know this.
 
+- Demos: https://github.com/hazelcast/hazelcast-jet-demos
+
+- Lol: 
+
+"This is a code example, not trading advice. Do not use it to make investment decisions. Please!"
+
 
 
