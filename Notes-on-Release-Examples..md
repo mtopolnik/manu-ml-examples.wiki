@@ -64,5 +64,8 @@ JobConfig jobConfig = new JobConfig();
 
 https://jet.hazelcast.org/demos/
 
+- Does it look for requirements, init, cleanup, based on "PythonServiceConfig().setBaseDir(skLearn)". It would seem so. I suppose the JobConfig is nice if in the java env to supply files? There would be no equivalent in python? One would have to copy to a local folder or something in the init.sh?
+
+
 
 
