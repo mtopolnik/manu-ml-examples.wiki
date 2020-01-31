@@ -57,6 +57,10 @@ Would be nice to have an example, though I'd imagine people familiar with jet wo
 - Lol: 
 
 "This is a code example, not trading advice. Do not use it to make investment decisions. Please!"
+- JobConfig ... interesting.
+JobConfig jobConfig = new JobConfig();
+        jobConfig.setName("h2o Breast Cancer Classification");
+        jobConfig.attachFile(modelFile.toString(), "model");
 
 
 
