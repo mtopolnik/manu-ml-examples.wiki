@@ -62,5 +62,7 @@ JobConfig jobConfig = new JobConfig();
         jobConfig.setName("h2o Breast Cancer Classification");
         jobConfig.attachFile(modelFile.toString(), "model");
 
+https://jet.hazelcast.org/demos/
+
 
 
