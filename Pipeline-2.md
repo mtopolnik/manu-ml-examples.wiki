@@ -22,13 +22,6 @@ This is the ML part. There are subfolders within the ``stage3`` folder, each rep
 
 - The result of stage 2 is a larger dataset with ~700 columns being fed into the ML model with up to 420K rows. The number of columns is a more standard for a typical dataset used in ML after "featurization" so can be used for benchmarking. The default scripts sample down the number of rows but there is a variable in the python scripts to toggle sampling.
 
-### The XGboost Python example
-
-This example is a little different in that it has 2 steps within it viz. 
-
-- Transform data (using a one hot encoding transform). This kind of transform converts each categorical column to a vector of numbers (called dummy variables in statistics).
-- Use ML. The training is still done in XGBoost python and the inference is a C++ file. 
-
 ### Setup
 
 ```
@@ -52,7 +45,16 @@ cd ../examples/pipeline2
 
 There is a `run_all.sh` script that can be used to run everything. It will run stage1, stage2 and then each of the 3 models in stage 3 one by one. You can refer to the script to see whats going on it's pretty straight forward.
 
-## A Note on The XGBoost version of CPP
+## Notes on XGBoost C++ example under stage3/xgboost_cpp
+
+This example is a little different:
+
+- Training is done in python to output an xgboost model and a one-hot encoded model.
+- For inference there are 2 steps. 
+-- Using python and the one-hot encoded model, transform the input data from stage 2 to a numerical matrix. 
+-- In c++ use the xgboost model output from python to do inference on the numerical matrix.
+
+I left the last bit of featurization that needs to occur in python because it would be cumbersome to do one-hot-encoding in C++. I could have moved this piece to stage 2 of course but that would affect the code in the spark and xgboost folders so I didn't. (It's demo code :) )
 
 The program needs to be compiled on a machine with a compatible runtime and libraries as the machine running Jet. On a mac I'm simply linking the static libraries from XGBoost into a simple predict program.
 
