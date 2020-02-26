@@ -1,11 +1,10 @@
 # The Dataset & Problem
 
-Using the data from here https://www.kaggle.com/wendykan/lending-club-loan-data, the goal is to predict weather a given loan application with default or not. This is the lending club dataset from Kaggle. It is a binary classification problem to predict the 'default' column which can take 2 values [true|false].
+We are using the data from here https://www.kaggle.com/wendykan/lending-club-loan-data where each row represents all of the information regarding a specific loan. One of the columns is called 'default' and can take one of two values [true|false]. The goal is to predict this column making this a binary classification problem in credit risk assessment. 
 
 # Introduction
 
-Pipeline 2 was written as a 3 stage pipeline to closely reflect how a ML pipeline may be written which logical seperation between stages.
-
+Pipeline 2 was written as a 3 stage pipeline. Typically, in data pipelines (with a Machine Learning (ML)) component, the data will proceed to multiple "transformations" until a an ML model is used to make a prediction. In fact most of the time the ML model is in the middle of the pipeline as further transformations and post-processing occurs on the predictions as well. 
 
 ## Stage 1: 
 
