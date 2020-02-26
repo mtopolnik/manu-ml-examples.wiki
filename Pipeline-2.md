@@ -20,8 +20,8 @@ In a given pipeline a join may be needed on a key with another dataset, in this 
 
 This is the ML part. There are subfolders within the ``stage3`` folder, each representing a different library to solve the binary classification model. The 3 currently are: XGBoost in python, Apache Spark using Pyspark, XGboost C++ interface (with some data pre-processing in python). These 3 folders do not depend on each other just on the output of stage 2 as input.
 
-- The resul
-t of stage 2 is a larger dataset with ~700 columns being fed into the ML model with up to 420K rows. The number of columns is a more standard for a typical dataset used in ML after "featurization" so can be used to testing an benchmarking. The default scripts sample down the number of rows but there is a variable in the python scripts to not sample.
+- The result of stage 2 is a larger dataset with ~700 columns being fed into the ML model with up to 420K rows. The number of columns is a more standard for a typical dataset used in ML after "featurization" so can be used for benchmarking. The default scripts sample down the number of rows but there is a variable in the python scripts to toggle sampling.
+
 ### The XGboost Python example
 
 This example is a little different in that it has 2 steps within it viz. 
