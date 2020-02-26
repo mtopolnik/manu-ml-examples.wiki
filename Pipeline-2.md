@@ -45,7 +45,7 @@ cd ../examples/pipeline2
 
 There is a `run_all.sh` script that can be used to run everything. It will run stage1, stage2 and then each of the 3 models in stage 3 one by one. You can refer to the script to see whats going on it's pretty straight forward.
 
-## Notes on XGBoost C++ example under stage3/xgboost_cpp
+### Notes on XGBoost C++ example under stage3/xgboost_cpp
 
 This example is a little different:
 
