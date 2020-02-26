@@ -2,6 +2,7 @@
 
 We are using the data from here https://www.kaggle.com/wendykan/lending-club-loan-data where each row represents all of the information regarding a specific loan. One of the columns is called 'default' and can take one of two values [true|false]. The goal is to predict this column making this a binary classification problem in credit risk assessment. 
 
+- The result of stage 2 is a larger dataset with ~700 columns being fed into the ML model with up to 420K rows. The number of columns is a more standard for a typical dataset used in ML after "featurization" so can be used to testing an benchmarking. The default scripts sample down the number of rows but there is a variable in the python scripts to not sample.
 
 ## Introduction
 
@@ -20,8 +21,6 @@ In a given pipeline a join may be needed on a key with another dataset, in this 
 ### Stage 3:
 
 This is the ML part. There are subfolders within the ``stage3`` folder, each representing a different library to solve the binary classification model. The 3 currently are: XGBoost in python, Apache Spark using Pyspark, XGboost C++ interface (with some data pre-processing in python). These 3 folders do not depend on each other just on the output of stage 2 as input.
-
-- This results in stage 3 a larger dataset ~700 columns once fed into the ML model with up to 420K rows. The number of columns is a more standard for a typical dataset used in ML after "featurization" so can be used to testing an benchmarking.
 
 
 ### The XGboost Python example
