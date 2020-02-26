@@ -2,8 +2,6 @@
 
 We are using the data from here https://www.kaggle.com/wendykan/lending-club-loan-data where each row represents all of the information regarding a specific loan. One of the columns is called 'default' and can take one of two values [true|false]. The goal is to predict this column making this a binary classification problem in credit risk assessment. 
 
-- The result of stage 2 is a larger dataset with ~700 columns being fed into the ML model with up to 420K rows. The number of columns is a more standard for a typical dataset used in ML after "featurization" so can be used to testing an benchmarking. The default scripts sample down the number of rows but there is a variable in the python scripts to not sample.
-
 ## Introduction
 
 Pipeline 2 was written as a 3 stage pipeline, with the output of stage 1 as input to stage 2 and so on. Typically, in data pipelines (with a Machine Learning (ML)) component, the data will proceed through multiple "transformations" before being fed into an ML model for prediction/inference. In fact most of the time the ML model is in the middle of the pipeline as further transformations and post-processing occurs on the predictions as well. In this case the 3 stages are:
@@ -22,7 +20,8 @@ In a given pipeline a join may be needed on a key with another dataset, in this 
 
 This is the ML part. There are subfolders within the ``stage3`` folder, each representing a different library to solve the binary classification model. The 3 currently are: XGBoost in python, Apache Spark using Pyspark, XGboost C++ interface (with some data pre-processing in python). These 3 folders do not depend on each other just on the output of stage 2 as input.
 
-
+- The resul
+t of stage 2 is a larger dataset with ~700 columns being fed into the ML model with up to 420K rows. The number of columns is a more standard for a typical dataset used in ML after "featurization" so can be used to testing an benchmarking. The default scripts sample down the number of rows but there is a variable in the python scripts to not sample.
 ### The XGboost Python example
 
 This example is a little different in that it has 2 steps within it viz. 
