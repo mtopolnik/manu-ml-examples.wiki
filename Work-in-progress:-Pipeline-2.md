@@ -50,6 +50,7 @@ tar -xzf lending.tgz
 cd ../examples/pipeline2
 
 ```
+### run_all.sh 
 
 There is a `run_all.sh` script that can be used to run everything. It will run stage1, stage2 and then each of the 3 models in stage 3 one by one. You can refer to the script to see whats going on it's pretty straight forward.
 
