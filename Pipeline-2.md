@@ -33,6 +33,8 @@ source .env/bin/activate
 pip install -r requirements.txt
 
 # Xgboost installation
+# requires libomp
+brew install libomp
 ./install_xgboost.sh 
 
 # Untar large dataset
